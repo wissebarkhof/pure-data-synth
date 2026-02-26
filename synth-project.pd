@@ -1,0 +1,182 @@
+#N canvas 382 23 1023 855 10;
+#X declare -stdlib zexy;
+#X obj 119 770 dac~;
+#X obj 407 92 hradio 15 1 0 4 wave-1 wavetype1 Wave_Type_Osc_1 0 -8
+0 10 -262144 -1 -1 1;
+#X obj 403 153 hsl 128 15 0 100 0 0 pw-1 pw1 PW_Osc_1 -2 -8 0 10 -262144
+-1 -1 0 1;
+#X obj 411 41 hradio 15 1 0 8 oct-1 oct1 Oct_Osc_1 0 -8 0 10 -262144
+-1 -1 2;
+#X obj 91 34 notein;
+#X obj 88 227 pack f f f;
+#X obj 763 78 vsl 15 128 1 300 0 0 empty amp-a-slider A 0 -9 0 10 -262144
+-1 -1 4774 1;
+#X obj 798 76 vsl 15 128 0 500 0 0 empty amp-d-slider empty 0 -9 0
+10 -262144 -1 -1 6060 1;
+#X obj 842 82 vsl 15 128 0 1 0 0 empty amp-s-slider empty 0 -9 0 10
+-262144 -1 -1 10400 1;
+#X obj 881 80 vsl 15 128 0 1000 0 0 empty amp-r-slider empty 0 -9 0
+10 -262144 -1 -1 0 1;
+#X text 795 59 D;
+#X text 840 58 S;
+#X text 881 61 R;
+#X floatatom 763 214 5 0 0 0 - - -, f 5;
+#X floatatom 799 215 5 0 0 0 - - -, f 5;
+#X floatatom 842 218 5 0 0 0 - - -, f 5;
+#X floatatom 884 224 5 0 0 0 - - -, f 5;
+#X text 760 38 amp env;
+#X obj 763 341 send amp-a;
+#X obj 793 315 send amp-d;
+#X obj 832 282 send amp-s;
+#X obj 885 254 send amp-r;
+#X obj 132 621 vcf~, f 9;
+#X obj 972 73 vsl 15 128 1 300 0 0 empty filt-a-slider A 0 -9 0 10
+-262144 -1 -1 5376 1;
+#X obj 1004 70 vsl 15 128 1 500 0 0 empty filt-d-slider empty 0 -9
+0 10 -262144 -1 -1 7610 1;
+#X obj 1050 76 vsl 15 128 0 1 0 0 empty filt-s-slider empty 0 -9 0
+10 -262144 -1 -1 12700 1;
+#X obj 1089 74 vsl 15 128 0 1000 0 0 empty filt-r-slider empty 0 -9
+0 10 -262144 -1 -1 12300 1;
+#X text 971 50 A;
+#X text 1003 53 D;
+#X text 1048 52 S;
+#X text 1089 55 R;
+#X floatatom 971 208 5 0 0 0 - - -, f 5;
+#X floatatom 1007 209 5 0 0 0 - - -, f 5;
+#X floatatom 1050 212 5 0 0 0 - - -, f 5;
+#X floatatom 1092 218 5 0 0 0 - - -, f 5;
+#X text 968 32 filter env;
+#X obj 971 336 send filt-a;
+#X obj 1001 309 send filt-d;
+#X obj 1040 276 send filt-s;
+#X obj 1094 248 send filt-r;
+#X obj 220 670 print~;
+#X obj 334 613 hsl 128 15 3 50 0 0 empty Q-slider Q -2 -8 0 10 -262144
+-1 -1 2168 1;
+#X obj 350 552 hsl 128 15 20 20000 0 0 empty cutoff-slider Cutoff -2
+-8 0 10 -262144 -1 -1 9096 1;
+#X obj 312 667 envelope-filter-patch;
+#X obj 88 160 poly 6 1;
+#X obj 48 289 route 1 2 3 4 5 6;
+#X obj 50 406 osc1-patch;
+#X obj 124 407 osc1-patch;
+#X obj 185 446 osc1-patch;
+#X obj 139 449 osc1-patch;
+#X obj 87 477 osc1-patch;
+#X obj 9 475 osc1-patch;
+#X obj 584 91 hradio 15 1 0 4 wave-2 wavetype2 Wave_Type_Osc_2 0 -8
+0 10 -262144 -1 -1 1;
+#X obj 586 150 hsl 128 15 0 100 0 0 pw-2 pw2 PW_Osc_2 -2 -8 0 10 -262144
+-1 -1 0 1;
+#X obj 588 40 hradio 15 1 0 8 oct-2 oct2 Oct_Osc_2 0 -8 0 10 -262144
+-1 -1 1;
+#X obj 304 294 route 1 2 3 4 5 6;
+#X obj 306 411 osc2-patch;
+#X obj 266 480 osc2-patch;
+#X obj 343 482 osc2-patch;
+#X obj 413 482 osc2-patch;
+#X obj 441 451 osc2-patch;
+#X obj 380 412 osc2-patch;
+#X obj 624 313 ctlin;
+#X obj 625 360 print;
+#X obj 583 359 print;
+#X obj 687 357 print;
+#X obj 76 577 *~;
+#X obj 112 534 receive vol1;
+#X obj 404 204 hsl 128 15 0 1 0 0 vol1 vol1slider Volume_Osc_1 -2 -8
+0 10 -262144 -1 -1 12700 1;
+#X floatatom 117 574 5 0 0 0 - - -, f 5;
+#X obj 193 534 receive vol2;
+#X obj 183 580 *~;
+#X floatatom 230 578 5 0 0 0 - - -, f 5;
+#X obj 590 202 hsl 128 15 0 1 0 0 vol2 vol2slider Volume_Osc_2 -2 -8
+0 10 -262144 -1 -1 12700 1;
+#X obj 635 432 control-patch;
+#X obj 763 214;
+#X msg 228 120 \; pd dsp 1, f 13;
+#X obj 227 46 loadbang;
+#X obj 230 89 del 100;
+#X obj 228 168 declare -stdlib zexy;
+#X obj 126 703 *~;
+#X obj 169 703 *~;
+#X obj 39 637 hradio 15 1 0 2 filter- filter-type Filter_Type 0 -8
+0 10 -262144 -1 -1 1;
+#X obj 85 672 == 0;
+#X obj 31 675 == 1;
+#X obj 241 626 *~;
+#X connect 4 0 44 0;
+#X connect 4 1 44 1;
+#X connect 4 1 43 0;
+#X connect 5 0 45 0;
+#X connect 5 0 55 0;
+#X connect 6 0 13 0;
+#X connect 6 0 75 0;
+#X connect 7 0 14 0;
+#X connect 8 0 15 0;
+#X connect 9 0 16 0;
+#X connect 13 0 18 0;
+#X connect 14 0 19 0;
+#X connect 15 0 20 0;
+#X connect 16 0 21 0;
+#X connect 22 0 80 0;
+#X connect 22 1 81 0;
+#X connect 23 0 31 0;
+#X connect 24 0 32 0;
+#X connect 25 0 33 0;
+#X connect 26 0 34 0;
+#X connect 31 0 36 0;
+#X connect 32 0 37 0;
+#X connect 33 0 38 0;
+#X connect 34 0 39 0;
+#X connect 41 0 22 2;
+#X connect 42 0 85 0;
+#X connect 43 0 85 1;
+#X connect 44 0 5 0;
+#X connect 44 1 5 1;
+#X connect 44 2 5 2;
+#X connect 45 0 51 0;
+#X connect 45 1 50 0;
+#X connect 45 2 49 0;
+#X connect 45 3 46 0;
+#X connect 45 4 47 0;
+#X connect 45 5 48 0;
+#X connect 46 0 66 0;
+#X connect 47 0 66 0;
+#X connect 48 0 66 0;
+#X connect 49 0 66 0;
+#X connect 50 0 66 0;
+#X connect 51 0 66 0;
+#X connect 55 0 57 0;
+#X connect 55 1 58 0;
+#X connect 55 2 59 0;
+#X connect 55 3 56 0;
+#X connect 55 4 61 0;
+#X connect 55 5 60 0;
+#X connect 56 0 71 0;
+#X connect 57 0 71 0;
+#X connect 58 0 71 0;
+#X connect 59 0 71 0;
+#X connect 60 0 71 0;
+#X connect 61 0 71 0;
+#X connect 62 0 64 0;
+#X connect 62 1 63 0;
+#X connect 62 2 65 0;
+#X connect 66 0 22 0;
+#X connect 67 0 66 1;
+#X connect 67 0 69 0;
+#X connect 70 0 71 1;
+#X connect 70 0 72 0;
+#X connect 71 0 22 0;
+#X connect 77 0 78 0;
+#X connect 78 0 76 0;
+#X connect 80 0 0 0;
+#X connect 80 0 0 1;
+#X connect 81 0 0 0;
+#X connect 81 0 0 1;
+#X connect 82 0 83 0;
+#X connect 82 0 84 0;
+#X connect 83 0 81 1;
+#X connect 84 0 80 1;
+#X connect 85 0 40 0;
+#X connect 85 0 22 1;
